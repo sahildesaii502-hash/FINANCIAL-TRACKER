@@ -59,12 +59,6 @@
 
 **Resolution:** `save_session()` writes both kinds, and `load_session()` rebuilds the list and dictionary. I tested it by saving, restarting the program, loading, and checking the over-budget flag appeared again.
 
-### Entry 8 - `[12/11/2026]` - Getting Python and Streamlit running on Windows
-**Challenge:** Running `python` printed "Python was not found; run without arguments to install from the Microsoft Store", and `streamlit` said it was not a recognised command.
-
-**What I tried / learned:** I learned that Windows has an "App execution alias" that intercepts `python` when Python isn't on the PATH, and that console scripts installed with pip aren't always on the PATH either. Running `python --version` showed Python 3.14.7 was installed, and `python -m streamlit` works because it runs the module through Python itself instead of looking for a script.
-
-**Resolution:** `python -m pip install -r requirements.txt` followed by `python -m streamlit run app.py`. I documented both commands in the README.
 
 ---
 
