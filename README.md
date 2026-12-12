@@ -1,108 +1,153 @@
-# FinTrack - Personal Budget & Expense Tracker
 
-FinTrack is a personal finance tracker written in Python. It reads a transaction history from a text file, totals spending per category, checks it against monthly budget limits, builds a categories-by-months spending table, finds purchases that were later refunded, searches transactions by date, and saves/exports your work.
+# FinTrack – Personal Budget & Expense Tracker
 
-It comes in two forms that share the same logic (`fintrack.py`):
+FinTrack is a Python-based personal finance management application designed to help users track income, monitor expenses, manage monthly budgets, and analyse spending patterns.
 
-| Program | How to run | Purpose |
-|---|---|---|
-| **Console app** (`main.py`) | `python main.py` | The required menu-driven program (12 options, `while` loop) |
-| **Streamlit web app** (`app.py`) | `python -m streamlit run app.py` | Optional bonus: the same features with charts and a nicer interface |
+The application uses object-oriented programming, data structures, algorithms, file handling, recursion, and a menu-driven interface to provide an organised approach to personal financial management.
 
-## Project files
+## Project Overview
 
-| File | What it is |
+FinTrack is a console-based Python application that allows users to:
+
+- Load transaction history from a text file.
+- Calculate total spending across different categories.
+- Compare expenses against monthly budget limits.
+- Generate a category-wise monthly spending matrix.
+- Identify purchases matched with refunds.
+- Search transactions using specific dates.
+- Export financial reports.
+- Save and restore transaction records and budget limits.
+
+## Project Structure
+
+| File | Description |
 |---|---|
-| `fintrack.py` | `Transaction` and `BudgetTracker` classes plus all the logic |
-| `main.py` | Console menu loop and input prompts |
-| `app.py` | Streamlit web interface (optional) |
-| `transactions.txt` | Starting data (37 sample transactions, Jan-Apr 2026) |
-| `requirements.txt` | Packages for the Streamlit app only (the console app needs none) |
-| `JOURNAL.md` | Developer journal |
-| `DEMO.md` | Demo screenshots with captions |
+| `fintrack.py` | Contains Transaction and BudgetTracker classes and core application logic. |
+| `main.py` | Main console application with a menu-driven interface (12 options). |
+| `transactions.txt` | Sample transaction dataset containing 37 transactions from January–April 2026. |
+| `requirements.txt` | Dependency information (not required for the console application). |
+| `JOURNAL.md` | Developer journal documenting project development. |
+| `DEMO.md` | Demonstration screenshots and descriptions. |
 
-## Setup and run
+## Technologies Used
 
-You need Python 3.9 or newer. The console app uses only the standard library, so there is nothing to install for it.
+- **Programming Language:** Python 3.9+
+- **Development Environment:** Visual Studio Code
+- **Version Control:** Git and GitHub
+- **Data Storage:** Plain-text files
+- **Programming Concepts:** Object-Oriented Programming, Data Structures, Algorithms, Recursion and File Handling.
+
+## Installation and Execution
+
+### Step 1: Clone the Repository
 
 ```bash
-# Console app
+git clone YOUR_GITHUB_REPOSITORY_URL
+```
+
+### Step 2: Open the Project Folder
+
+```bash
+cd FinTrack
+```
+
+### Step 3: Run the Application
+
+```bash
 python main.py
-
-# Streamlit app (optional)
-python -m pip install -r requirements.txt
-python -m streamlit run app.py
 ```
 
-Run both from the project folder so `transactions.txt` is found. On Windows, if `python` is not recognised, try `py` instead.
+If Python is not recognised, try:
 
-## Command list (console menu)
+```bash
+python3 main.py
+```
 
-| # | Option | What it does |
+**Note:** No external Python packages are required. The application uses Python's standard library.
+
+## Application Features
+
+| Option | Feature | Description |
 |---|---|---|
-| 1 | Load transactions from file | Parses `transactions.txt` (or a filename you type) into `Transaction` objects and appends them to the tracker |
-| 2 | View all transactions | Prints an aligned table and the net total |
-| 3 | Add a new transaction | Asks for date, description, category and amount; re-prompts until the date and amount are valid |
-| 4 | Category summary | Total spent per category, percent of budget used, and `*** OVER BUDGET ***` for any category over its limit. Enter a month (`MM/YYYY`) or press Enter for the all-time monthly average |
-| 5 | Monthly spending matrix | 2D table: rows are categories, columns are Jan-Dec, cells are net totals |
-| 6 | Set a budget limit | Sets or updates a category's monthly limit (0 removes it) |
-| 7 | Find refund/purchase matches | Two-pointer search for a purchase and refund that cancel out |
-| 8 | Search for a transaction by date | Recursive binary search; shows every transaction on that date |
-| 9 | Export report to file | Writes the category summary and monthly matrix to `fintrack_report.txt` |
-| 10 | Save session | Saves all transactions and budget limits to `fintrack_session.txt` |
-| 11 | Load session | Restores a saved session, replacing what is in memory |
-| 12 | Quit | Ends the program |
+| 1 | Load Transactions | Reads transactions from a text file. |
+| 2 | View Transactions | Displays all transactions and net totals. |
+| 3 | Add Transaction | Adds new income or expense records. |
+| 4 | Category Summary | Calculates category-wise spending and budget utilisation. |
+| 5 | Monthly Spending Matrix | Displays category-wise spending across 12 months. |
+| 6 | Set Budget | Creates or updates monthly category budget limits. |
+| 7 | Refund Matching | Identifies purchases and corresponding refunds. |
+| 8 | Date Search | Searches transactions using recursive binary search. |
+| 9 | Export Report | Generates a financial report in a text file. |
+| 10 | Save Session | Saves transactions and budget limits. |
+| 11 | Load Session | Restores previously saved financial records. |
+| 12 | Quit | Exits the application. |
 
-The Streamlit app has one tab for each of these features, plus a dashboard.
+## Transaction Data Format
 
-## Data file format
+The application reads transactions from `transactions.txt`.
 
-`transactions.txt` has one transaction per line, comma-separated:
+Each transaction follows this format:
 
-```
+```text
 MM/DD/YYYY,description,category,amount
+```
+
+Example:
+
+```text
 01/05/2026,Grocery Mart,Groceries,-86.47
 01/03/2026,Paycheck,Income,2100.00
 ```
 
-- `amount` is **negative** for an expense and **positive** for income or a refund.
-- Lines do not have to be sorted; the program sorts when a feature needs it.
-- Income is recognised by the category name `Income`.
-- Lines are parsed by hand with `split()` and `strip()`. The `csv` module is not used.
-- A bad line (wrong number of fields, invalid date, non-numeric amount) is skipped and reported; the rest still load.
+**Transaction Rules:**
+- Negative amounts represent expenses.
+- Positive amounts represent income or refunds.
+- Income is identified through the category `Income`.
+- Invalid records are skipped and reported during loading.
 
-### Session file format
+## Programming Concepts Implemented
 
-```
-T|MM/DD/YYYY|description|category|amount     <- a transaction
-B|category|monthly_limit                      <- a budget limit
-```
-
-## How each required concept is used
-
-| Concept | Where |
+| Concept | Implementation |
 |---|---|
-| Variables, expressions, statements | Totals, percent of budget used, currency formatting (`percent_used`, `format_currency`) |
-| Functions and conditionals | `categorize_amount()`, `is_over_budget()`, input validation, `if/elif` menu dispatch in `main.py` |
-| Definite iteration (`for`/`range`) | Building the 12-month matrix; printing the summary table |
-| Indefinite iteration (`while`) | The main menu loop; re-prompt loops (`get_valid_amount`, `get_valid_date`) |
-| Strings | `parse_transaction_line()` with `split`/`strip`; date and currency formatting |
-| Lists | `BudgetTracker.transactions`; filtering and sorting by date/amount |
-| Two-pointer technique | `find_refund_matches()` - one pointer at each end of the amount-sorted list |
-| Dictionaries | `category_totals()` and `budget_limits` |
-| Two-dimensional lists | `build_monthly_matrix()` - categories x 12 months |
-| Recursion | `_binary_search()` called by `find_transactions_by_date()` |
-| Files | Reading the data file, `export_report()`, `save_session()` / `load_session()` |
-| Classes | `Transaction` (with `to_line()` and `__str__`) and `BudgetTracker` |
+| Variables and Expressions | Financial calculations and currency formatting. |
+| Functions | Transaction processing and budget calculations. |
+| Conditional Statements | Input validation and menu navigation. |
+| For Loops | Monthly matrix and summary generation. |
+| While Loops | Main application menu and input validation. |
+| Strings | Transaction parsing and formatting. |
+| Lists | Transaction storage and filtering. |
+| Two-Pointer Algorithm | Refund and purchase matching. |
+| Dictionaries | Category totals and budget limits. |
+| Two-Dimensional Lists | Monthly spending matrix. |
+| Recursion | Binary search for date-based transactions. |
+| File Handling | Reading, saving and exporting financial records. |
+| Object-Oriented Programming | Transaction and BudgetTracker classes. |
 
-## Known issues and limitations
+## Generated Files
 
-- **Loading appends.** Loading `transactions.txt` twice duplicates every transaction. Use option 11 (load session) to *replace* the current data.
-- **Refund matching is conservative.** It pairs a purchase and a refund only if they are in the **same category** and their amounts cancel to within one cent. Partial refunds are not matched.
-- **Averages for all-time summaries.** Budget limits are monthly, so the all-time summary shows the average per month that has data, not the total. Pick a single month for exact figures.
-- **Categories are case-sensitive.** `groceries` and `Groceries` are separate categories.
-- **Commas and `|` in text are replaced with spaces** when you add a transaction, so they can't corrupt the data file.
-- **Wide matrix.** The 12-month table is about 135 characters wide; widen your terminal if it wraps.
-- **No undo / delete** for transactions; restart and load a saved session to go back.
-- **Streamlit data is per browser session.** Refreshing the page resets it to `transactions.txt`; use Save session first.
-- Only plain-text files are supported; there is no encryption or multi-user support.
+During execution, the application can generate:
+
+- `fintrack_report.txt` – Exported financial summary and monthly spending matrix.
+- `fintrack_session.txt` – Saved transactions and budget limits.
+
+## Limitations
+
+- Loading the same transaction file repeatedly can create duplicate records.
+- Refund matching supports only full refunds within the same category.
+- Category names are case-sensitive.
+- The application currently supports plain-text storage only.
+- There is no undo or delete functionality.
+- Data is stored locally and does not support multiple users or encryption.
+
+## Project Objective
+
+The primary objective of FinTrack is to demonstrate how Python programming concepts can be applied to a real-world personal finance problem.
+
+By combining transaction management, budgeting, financial calculations, algorithms and file handling, the project provides a practical introduction to building software-based financial management solutions.
+
+---
+
+**Project:** FinTrack – Personal Budget & Expense Tracker  
+**Language:** Python  
+**Application Type:** Console-Based Application  
+**Version:** 1.0
