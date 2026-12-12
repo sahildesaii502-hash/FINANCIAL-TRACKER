@@ -45,25 +45,7 @@
 
 ![Refund and Return Management](refundr%20and%20eturn.png)
 
-## Dashboard 1
-[View Dashboard](dashboard1.png)
 
-![Dashboard 1](dashboard1.png)
-
-## Dashboard Overview 2
-[View Dashboard](dashboard2.png)
-
-![Dashboard 2](dashboard2.png)
-
-## Dashboard Overview 3
-[View Dashboard](dashboard%203.png)
-
-![Dashboard 3](dashboard%203.png)
-
-## Dashboard Overview 4
-[View Dashboard](dashboard%204.png)
-
-![Dashboard 4](dashboard%204.png)
 
 ## Dashboard Overview 5
 [View Dashboard](dashboard%205.png)
